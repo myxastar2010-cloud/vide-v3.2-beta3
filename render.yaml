@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: seans
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # Ключ GROQ для ИИ-помощника «ЫЫ». Значение НЕ хранится в коде —
+      # задайте его в панели Render (Environment). Без ключа ИИ просто
+      # отвечает, что не подключён; остальной сайт работает как обычно.
+      - key: GROQ_API_KEY
+        sync: false
+      # Остальные переменные — НЕОБЯЗАТЕЛЬНЫЕ. Чтобы Blueprint не требовал их
+      # заполнять, они НЕ перечислены здесь — добавьте нужные вручную в панели
+      # Render (Environment). Полный список и инструкции — в README:
+      #   LiveKit (демка через SFU): LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET
+      #   TURN одним ключом (P2P):    METERED_API_KEY, METERED_DOMAIN
+      #   TURN классический (P2P):    TURN_URL, TURN_USER, TURN_PASS
